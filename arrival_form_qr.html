@@ -17,80 +17,63 @@
     background: #EEF2FF;
     background-image:
       radial-gradient(circle at 15% 15%, #C7D2FE 0%, transparent 45%),
-      radial-gradient(circle at 85% 85%, #DDD6FE 0%, transparent 45%),
-      radial-gradient(circle at 80% 10%, #E0E7FF 0%, transparent 35%);
+      radial-gradient(circle at 85% 85%, #DDD6FE 0%, transparent 45%);
     padding: 2rem 1rem;
   }
 
   .page { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; max-width: 420px; width: 100%; }
 
   .top-label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
     background: rgba(79,70,229,0.1);
     border: 1px solid rgba(79,70,229,0.2);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #4F46E5;
+    border-radius: 999px; padding: 6px 16px;
+    font-size: 11.5px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: #4F46E5;
   }
 
   .dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: #34D399;
+    width: 7px; height: 7px; border-radius: 50%; background: #34D399;
     animation: pulse 2s ease-in-out infinite;
   }
   @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(.8)} }
 
   .card {
-    background: #fff;
-    border-radius: 24px;
+    background: #fff; border-radius: 24px;
     border: 1px solid #E0E4F5;
     box-shadow: 0 4px 6px rgba(79,70,229,.06), 0 24px 48px rgba(79,70,229,.10);
-    width: 100%;
-    overflow: hidden;
+    width: 100%; overflow: hidden;
   }
 
-  .card-strip {
-    height: 6px;
-    background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #A855F7 100%);
-  }
+  .card-strip { height: 6px; background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #A855F7 100%); }
 
   .card-inner { padding: 2.2rem 2rem 2rem; text-align: center; }
 
   .card-inner h1 {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #1E1B4B;
-    margin-bottom: 4px;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.03em;
+    color: #1E1B4B; margin-bottom: 4px;
   }
 
   .card-inner > p {
-    font-size: 13px;
-    color: #6B7280;
-    line-height: 1.55;
-    margin-bottom: 1.8rem;
+    font-size: 13px; color: #6B7280; line-height: 1.55; margin-bottom: 1.8rem;
+  }
+
+  .school-name {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #4F46E5;
+    background: #EEF2FF; border: 1px solid #C7D2FE;
+    border-radius: 8px; padding: 6px 14px;
+    display: inline-block; margin-bottom: 1.4rem;
   }
 
   .qr-frame {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    margin-bottom: 1.8rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; margin-bottom: 1.8rem;
   }
 
   .corner {
-    position: absolute;
-    width: 22px; height: 22px;
-    border-color: #4F46E5;
-    border-style: solid;
+    position: absolute; width: 22px; height: 22px;
+    border-color: #4F46E5; border-style: solid;
   }
   .corner.tl { top: -10px; left: -10px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
   .corner.tr { top: -10px; right: -10px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
@@ -98,96 +81,56 @@
   .corner.br { bottom: -10px; right: -10px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
 
   .qr-bg {
-    background: #fff;
-    border: 1.5px solid #E0E4F5;
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 2px 8px rgba(79,70,229,.08);
+    background: #fff; border: 1.5px solid #E0E4F5; border-radius: 16px;
+    padding: 16px; box-shadow: 0 2px 8px rgba(79,70,229,.08);
   }
 
-  #qr-img { display: block; width: 220px; height: 220px; border-radius: 8px; }
+  .qr-bg img { display: block; width: 220px; height: 220px; border-radius: 8px; image-rendering: pixelated; }
 
   .url-chip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #F8F8FF;
-    border: 1.5px solid #E0E4F5;
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 1.6rem;
-    text-align: left;
+    display: flex; align-items: center; gap: 10px;
+    background: #F8F8FF; border: 1.5px solid #E0E4F5; border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 1.6rem; text-align: left;
   }
 
   .url-chip svg { flex-shrink: 0; color: #4F46E5; }
-
   .url-text { flex: 1; min-width: 0; }
   .url-text span {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: #9CA3AF;
-    margin-bottom: 2px;
+    display: block; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.07em; text-transform: uppercase; color: #9CA3AF; margin-bottom: 2px;
   }
   .url-text code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: #4F46E5;
-    word-break: break-all;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: #4F46E5; word-break: break-all;
   }
 
   .copy-btn {
-    flex-shrink: 0;
-    padding: 6px 14px;
-    background: #4F46E5;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity .15s, transform .1s;
-    white-space: nowrap;
+    flex-shrink: 0; padding: 6px 14px; background: #4F46E5; color: #fff;
+    border: none; border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: opacity .15s; white-space: nowrap;
   }
   .copy-btn:hover { opacity: .88; }
-  .copy-btn:active { transform: scale(.95); }
   .copy-btn.copied { background: #059669; }
 
   .steps {
-    display: flex;
-    gap: 0;
-    border-top: 1px solid #E0E4F5;
-    padding-top: 1.4rem;
+    display: flex; border-top: 1px solid #E0E4F5; padding-top: 1.4rem;
   }
 
   .step { flex: 1; text-align: center; padding: 0 8px; position: relative; }
   .step + .step::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 12px;
-    width: 1px; height: 24px;
-    background: #E0E4F5;
+    content: ''; position: absolute; left: 0; top: 12px;
+    width: 1px; height: 24px; background: #E0E4F5;
   }
 
   .step-num {
-    width: 26px; height: 26px;
-    background: #EEF2FF;
-    border: 1.5px solid #C7D2FE;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    color: #4F46E5;
-    margin: 0 auto 6px;
+    width: 26px; height: 26px; background: #EEF2FF;
+    border: 1.5px solid #C7D2FE; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #4F46E5; margin: 0 auto 6px;
   }
 
   .step p { font-size: 11.5px; color: #6B7280; line-height: 1.4; margin: 0; }
-
   .footer { font-size: 11px; color: #9CA3AF; text-align: center; }
 
   @media print {
@@ -195,16 +138,9 @@
     .card { box-shadow: none; border: 1px solid #ddd; }
     .copy-btn, .top-label, .footer { display: none; }
   }
-
-  @media (max-width: 400px) {
-    .card-inner { padding: 1.6rem 1.2rem 1.4rem; }
-    .steps { flex-direction: column; gap: 10px; }
-    .step + .step::before { display: none; }
-  }
 </style>
 </head>
 <body>
-
 <div class="page">
 
   <div class="top-label">
@@ -215,6 +151,7 @@
   <div class="card">
     <div class="card-strip"></div>
     <div class="card-inner">
+      <div class="school-name">🏫 Joy Standard School</div>
       <h1>Scan to Mark Arrival</h1>
       <p>Point your phone camera at the QR code below<br>to open the attendance form instantly.</p>
 
@@ -224,7 +161,7 @@
         <span class="corner bl"></span>
         <span class="corner br"></span>
         <div class="qr-bg">
-          <img id="qr-img" src="" alt="QR Code loading..." />
+          <img src="data:image/png;base64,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" alt="QR Code for Joy Standard School Arrival Form" />
         </div>
       </div>
 
@@ -235,58 +172,26 @@
         </svg>
         <div class="url-text">
           <span>Form URL</span>
-          <code id="url-display"></code>
+          <code>https://nanak-wame.github.io/joystandard/</code>
         </div>
         <button class="copy-btn" id="copy-btn" onclick="copyURL()">Copy</button>
       </div>
 
       <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <p>Open your camera app</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <p>Point at the QR code</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <p>Tap the link that appears</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <p>Fill & submit the form</p>
-        </div>
+        <div class="step"><div class="step-num">1</div><p>Open your camera app</p></div>
+        <div class="step"><div class="step-num">2</div><p>Point at the QR code</p></div>
+        <div class="step"><div class="step-num">3</div><p>Tap the link that appears</p></div>
+        <div class="step"><div class="step-num">4</div><p>Fill & submit the form</p></div>
       </div>
     </div>
   </div>
 
-  <div class="footer">
-    Print this page and display it for attendees to scan.
-  </div>
-
+  <div class="footer">Print this page and display it for attendees to scan.</div>
 </div>
 
 <script>
-  // ── CONFIG ───────────────────────────────────────────────────────────────
-  const FORM_URL = "https://nanak-wame.github.io/joystandard/";
-  // ─────────────────────────────────────────────────────────────────────────
-
-  const url = FORM_URL;
-  document.getElementById("url-display").textContent = url;
-
-  // Using Google Charts QR API — reliable, no library needed
-  const encoded = encodeURIComponent(url);
-  document.getElementById("qr-img").src =
-    `https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=${encoded}&chco=4F46E5&chf=bg,s,FFFFFF&chld=H|1`;
-
-  document.getElementById("qr-img").onerror = function() {
-    // Fallback to QR Server API if Google Charts fails
-    this.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encoded}&color=4F46E5&bgcolor=FFFFFF&ecc=H`;
-  };
-
   function copyURL() {
-    navigator.clipboard.writeText(url).then(() => {
+    navigator.clipboard.writeText("https://nanak-wame.github.io/joystandard/").then(() => {
       const btn = document.getElementById("copy-btn");
       btn.textContent = "Copied!";
       btn.classList.add("copied");
