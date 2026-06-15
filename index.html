@@ -504,7 +504,16 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             Level / Dept
           </label>
-          <input type="text" id="f-dept" placeholder="JHS, Office, Trans/Est  etc..." />
+          <select id="f-dept">
+            <option value="">-- Select level/dept --</option>
+            <option value="Office">Office</option>
+            <option value="JHS">JHS</option>
+            <option value="SHS">SHS</option>
+            <option value="Primary">Primary</option>
+            <option value="Preschool">Preschool</option>
+            <option value="Kitchen">Kitchen</option>
+            <option value="Trans/Estate">Trans/Estate</option>
+          </select>
         </div>
         <div class="field">
           <label>
@@ -555,14 +564,14 @@
 </div>
 
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbyg8m8NSoQz5HR5KwrVlkRYF39ltux3Po34s6BBOIoQJzkN1UnZRcyb6M0_Ymc0IVIoWA/exec";
+const SHEET_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
 
 const LOCATIONS = [
-  { name: "Atonsu",       lat: 6.6555640, lng: -1.5980840 },
-  { name: "Feyiase",      lat: 6.6097533, lng: -1.5623569 },
+  { name: "Atonsu",       lat: 6.65569,  lng: -1.59828  },
+  { name: "Feyiase",      lat: 6.614,    lng: -1.561    },
   { name: "High Tension", lat: 6.6386873, lng: -1.5684375 },
 ];
-const RADIUS_M = 50;
+const RADIUS_M = 100;
 
 function padZ(n) { return String(n).padStart(2, '0'); }
 
@@ -645,19 +654,51 @@ function verifyAgainstCampus() {
 document.getElementById('f-campus').addEventListener('change', verifyAgainstCampus);
 checkLocation();
 
+// ── Once-per-day check ───────────────────────────────────────────────────
+function todayKey() {
+  const d = new Date();
+  return `arrival_submitted_${d.getFullYear()}_${d.getMonth()+1}_${d.getDate()}`;
+}
+
+function alreadySubmittedToday() {
+  try { return localStorage.getItem(todayKey()) === "1"; } catch(e) { return false; }
+}
+
+function markSubmittedToday() {
+  try { localStorage.setItem(todayKey(), "1"); } catch(e) {}
+}
+
+// Block on page load if already submitted today
+window.addEventListener('DOMContentLoaded', () => {
+  if (alreadySubmittedToday()) showAlreadySubmitted();
+});
+
+function showAlreadySubmitted() {
+  document.getElementById('main-form').style.display = 'none';
+  const s = document.getElementById('success-screen');
+  s.style.display = 'block';
+  s.querySelector('h2').textContent = 'Already Submitted Today';
+  s.querySelector('p').textContent = 'You have already marked your arrival for today. See you tomorrow!';
+  s.querySelector('.success-check').textContent = '📋';
+  document.getElementById('success-meta').innerHTML = '';
+}
+
 document.getElementById('submit-btn').addEventListener('click', async () => {
   const name   = document.getElementById('f-name').value.trim();
   const email  = document.getElementById('f-email').value.trim();
-  const dept   = document.getElementById('f-dept').value.trim();
+  const dept   = document.getElementById('f-dept').value;
   const campus = document.getElementById('f-campus').value;
   const reason = document.getElementById('f-reason').value.trim();
 
+  if (alreadySubmittedToday()) {
+    showAlreadySubmitted(); return;
+  }
   if (!name || !email || !dept || !campus) {
     showErr('Incomplete Form', 'Please fill in all required fields before submitting.');
     return;
   }
   if (!locValid) {
-    showErr('Outside Allowed Area', 'You must be physically present at the selected campus (within 50 metres) to submit this form.');
+    showErr('Outside Allowed Area', 'You must be physically present at the selected campus (within 100 metres) to submit this form.');
     return;
   }
 
@@ -680,6 +721,7 @@ document.getElementById('submit-btn').addEventListener('click', async () => {
     });
   } catch(e) {}
 
+  markSubmittedToday();
   document.getElementById('main-form').style.display = 'none';
   document.getElementById('success-screen').style.display = 'block';
 
